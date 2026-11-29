@@ -1,17 +1,24 @@
 import math
 from typing import Annotated
-from constants import m, w1, w2, mat_1, mat_2, mat_3
+from constants import t_large_limit, t_small_limit
 def m_w(
-       m: Annotated[float, "Масса воды, кг"],
-       w1: Annotated[float, "Начальная влажность, %"],
-       w2: Annotated[float, "Конечная влажность, %"],
+    m: Annotated[float, "Масса влажного материала, кг"],
+    w1: Annotated[float, "Начальная влажность, %"],
+    w2: Annotated[float, "Конечная влажность, %"],
 ) -> float:
-    return m * (w1 - w2) / (100 - w2)
+    return m * (w1 - w2) / (100.0 - w2)
 def t(
-        w1: Annotated[float, "Начальная влажность, %"],
-        w2: Annotated[float, "Конечная влажность, %"],
-        mat_1: Annotated[float, "Древесина"],
-        mat_2: Annotated[float, "Керамика"],
-        mat_3: Annotated[float, "Зерно"],
+    w1: Annotated[float, "Начальная влажность, %"],
+    w2: Annotated[float, "Конечная влажность, %"],
+    k: Annotated[float, "Коэффициент сушки материала, 1/ч"],
 ) -> float:
-    return (1 / (mat_1 or mat_2 or mat_3)) * math.log(w1 / w2)
+    if w2 == 0:
+        return float("inf")
+    return (1.0 / k) * math.log(w1 / w2)
+def drying_class(tau: Annotated[float, "Время сушки, ч"]) -> str:
+    if tau < t_small_limit:
+        return "быстрая сушка"
+    elif tau <= t_large_limit:
+        return "нормальная"
+    else:
+        return "длительная"
