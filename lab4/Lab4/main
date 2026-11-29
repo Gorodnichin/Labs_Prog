@@ -1,23 +1,39 @@
-
-from validation import input_mass, input_moisture1, input_moisture2, input_Temperature
-from menu import show_menu, select_mode, mode_name
-from operations import m_w, t
-def water_mass() -> None:
-    print("=== Рассчет массы удаляемой воды ===")
-
+import math
+from menu import mode_name, select_mode, show_menu
+from operations import drying_class, m_w, t
+from validation import (
+    input_Temperature,
+    input_mass,
+    input_moisture1,
+    input_moisture2,
+)
+def main() -> None:
+    print("=== Расчёт времени сушки влажного материала ===") 
     while True:
         show_menu()
         k = select_mode()
         if k is None:
             print("Работа завершена.")
             break
-        d = input_mass()
-        n = input_moisture1()
-        v = input_moisture2()
-        m_w = ()
-        print("\n Результаты ")
-        print(f"Материал:        {mode_name(k)} (k = {k})")
-        print(f"Масса удаленой воды: {m_w} кг")
-        print("\n")
+        m = input_mass()
+        w1 = input_moisture1()
+        while True:
+            w2 = input_moisture2()
+            if w2 < w1:
+                break
+            print(f"Ошибка: конечная влажность w2 ({w2}%) должна быть меньше начальной w1 ({w1}%).")
+        temp = input_Temperature()
+        water = m_w(m, w1, w2)
+        t = t(w1, w2, k)
+        dc = drying_class(t)
+        print("\n--- Результаты расчёта ---")
+        print(f"Материал:             {mode_name(k)} (k = {k} 1/ч)")
+        print(f"Температура агента:   {temp:.1f} °C")
+        print(f"Масса удаляемой воды: {water:.2f} кг")
+        if math.isinf(t):
+            print("Время сушки:          ∞ ч (достижение w2 = 0% невозможно)")
+        else:
+            print(f"Время сушки:          {t:.2f} ч")
+        print(f"Класс сушки:          {dc}\n")
 if __name__ == "__main__":
-    water_mass()
+    main()
