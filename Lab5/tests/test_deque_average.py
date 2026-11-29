@@ -37,10 +37,10 @@ class TestDequeMovingAverage:
             assert exponential_moving_average_deque(data, alpha) == pytest.approx( 
                 exponential_moving_average(data, alpha) 
             ) 
-    def test_empty_and_invalid_window(self): 
-        with pytest.raises(ValueError, match="пуст"): 
-            simple_moving_average_deque([], 3) 
-        with pytest.raises(ValueError, match="больше длины"): 
-            simple_moving_average_deque([1, 2], 5) 
-            with pytest.raises(ValueError): 
-                exponential_moving_average_deque([1, 2, 3], alpha=0.0)
+        def test_empty_and_invalid_window(self):
+        with pytest.raises(ValueError, match="пуст"):
+            simple_moving_average_deque([], 3)
+        with pytest.raises(ValueError, match="больше длины"):
+            simple_moving_average_deque([1, 2], 5)
+        with pytest.raises(ValueError):
+            exponential_moving_average_deque([1, 2, 3], alpha=0.0)
